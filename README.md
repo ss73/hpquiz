@@ -5,6 +5,8 @@ real past tests published by UHR on [studera.nu](https://www.studera.nu/hogskole
 No backend: content is static files and all progress lives in the browser (localStorage),
 with export/import for backups.
 
+Live: https://ss73.github.io/hpquiz/ (deployed by `.github/workflows/pages.yml` on every push to `main`).
+
 ## Features
 
 - **Practice (Öva)** – pick any mix of ORD, LÄS, MEK, XYZ, KVA, NOG and DTK, choose how many questions,
