@@ -1,0 +1,368 @@
+{
+ "source": "https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/",
+ "tests": [
+  {
+   "id": "2026-10-18",
+   "date": "2026-10-18",
+   "label": "Hösten 2026",
+   "passes": [
+    {
+     "n": 1,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-10-18/provpass-1-kvant.pdf"
+    },
+    {
+     "n": 2,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-10-18/provpass-2-verb-utan-elf.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-10-18/provpass-4-kvant.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-10-18/provpass-5-verb-utan-elf.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-10-18/hogskoleprovet-facit-26b.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2026-18-oktober/norm26b_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2026-18-oktober/norm26b_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2026-18-oktober/norm26b_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2026-04-18",
+   "date": "2026-04-18",
+   "label": "Våren 2026",
+   "passes": [
+    {
+     "n": 2,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-04-18/provpass-2-verb-utan-elf.pdf"
+    },
+    {
+     "n": 3,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-04-18/provpass-3-kvant.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-04-18/provpass-4-verb-utan-elf.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-04-18/provpass-5-kvant.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2026-04-18/hogskoleprovet-facit-26a.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2026-18-april/norm26a_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2026-18-april/norm26a_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2026-18-april/norm26a_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2025-10-19",
+   "date": "2025-10-19",
+   "label": "Hösten 2025",
+   "passes": [
+    {
+     "n": 1,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-10-19/provpass-1-kvant.pdf"
+    },
+    {
+     "n": 3,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-10-19/provpass-3-verb-utan-elf.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-10-19/provpass-4-kvant.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-10-19/provpass-5-verb-utan-elf.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-10-19/hp-25b.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2025-19-oktober/norm25b_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2025-19-oktober/norm25b_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2025-19-oktober/norm25b_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2025-04-05",
+   "date": "2025-04-05",
+   "label": "Våren 2025",
+   "passes": [
+    {
+     "n": 2,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-04-05/provpass-2-verb-utan-elf.pdf"
+    },
+    {
+     "n": 3,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-04-05/provpass-3-kvant.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-04-05/provpass-4-verb-utan-elf.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-04-05/provpass-5-kvant.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2025-04-05/hogskoleprovet-facit-25a.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2025-5-april/norm25a_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2025-5-april/norm25a_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2025-5-april/norm25a_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2024-10-20",
+   "date": "2024-10-20",
+   "label": "Hösten 2024",
+   "passes": [
+    {
+     "n": 1,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-10-20/provpass-1-kvant.pdf"
+    },
+    {
+     "n": 3,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-10-20/provpass-3-verb-utan-elf.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-10-20/provpass-4-kvant.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-10-20/provpass-5-verb-utan-elf.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-10-20/hogskoleprovet-facit-24b.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2024-20-oktober/norm24b_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2024-20-oktober/norm24b_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2024-20-oktober/norm24b_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2024-04-13",
+   "date": "2024-04-13",
+   "label": "Våren 2024",
+   "passes": [
+    {
+     "n": 1,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-04-13/provpass-1-verb-utan-elf.pdf"
+    },
+    {
+     "n": 2,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-04-13/provpass-2-kvant.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-04-13/provpass-4-verb-utan-elf.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-04-13/provpass-5-kvant.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2024-04-13/hogskoleprovet-facit-24a.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2024-13-april/norm24a_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2024-13-april/norm24a_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2024-13-april/norm24a_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2023-10-22",
+   "date": "2023-10-22",
+   "label": "Hösten 2023",
+   "passes": [
+    {
+     "n": 2,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-10-22/provpass-2-kvant.pdf"
+    },
+    {
+     "n": 3,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-10-22/provpass-3-verb-utan-elf.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-10-22/provpass-4-kvant.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-10-22/provpass-5-verb_utan-elf.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-10-22/hogskoleprovet-facit-23b.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-10-22/norm23b_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-10-22/norm23b_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht-2023/norm23b_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2023-03-25",
+   "date": "2023-03-25",
+   "label": "Våren 2023",
+   "passes": [
+    {
+     "n": 2,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-03-25/provpass-2-kvant.pdf"
+    },
+    {
+     "n": 3,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-03-25/provpass-3-verb-utan-elf.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-03-25/provpass-4-kvant.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-03-25/provpass-5-verb-utan-elf.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2023-03-25/hogskoleprovet-facit-23a.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt-2023-25-mars/norm23a_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt-2023-25-mars/norm23a_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt-2023-25-mars/norm23a_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2022-10-23",
+   "date": "2022-10-23",
+   "label": "Hösten 2022",
+   "passes": [
+    {
+     "n": 1,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-10-23/provpass-1-kvant.pdf"
+    },
+    {
+     "n": 2,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-10-23/provpass-2-verb-utan-elf.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-10-23/provpass-4-kvant.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-10-23/provpass-5-verb-utan-elf.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-10-23/hogskoleprovet-facit-22b.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2022/norm22b_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2022/norm22b_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-ht2022/norm22b_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2022-05-07",
+   "date": "2022-05-07",
+   "label": "Våren 2022 (maj)",
+   "passes": [
+    {
+     "n": 1,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-05-07/provpass-1-kvant.pdf"
+    },
+    {
+     "n": 3,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-05-07/provpass-3-verb-utan-elf.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-05-07/provpass-4-kvant.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-05-07/provpass-5-verb-utan-elf.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-05-07/hogskoleprovet-facit-22a2-7-maj.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2022-7-maj/norm22a2_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2022-7-maj/norm22a2_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt2022-7-maj/norm22a2_helaprovet.pdf"
+   }
+  },
+  {
+   "id": "2022-03-12",
+   "date": "2022-03-12",
+   "label": "Våren 2022 (mars)",
+   "passes": [
+    {
+     "n": 2,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-03-12/provpass-2-verb-utan-elf.pdf"
+    },
+    {
+     "n": 3,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-03-12/provpass-3-kvant.pdf"
+    },
+    {
+     "n": 4,
+     "kind": "verbal",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-03-12/provpass-4-verb-utan-elf.pdf"
+    },
+    {
+     "n": 5,
+     "kind": "kvant",
+     "url": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-03-12/provpass-5-kvant.pdf"
+    }
+   ],
+   "facit": "https://www.studera.nu/globalassets/05-hogskoleprovet/hp-2022-03-12/hogskoleprovet-facit-22a1.pdf",
+   "norm": {
+    "verbal": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt-2022-12-mars/norm22a1_verb.pdf",
+    "kvant": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt-2022-12-mars/norm22a1_kvant.pdf",
+    "total": "https://www.studera.nu/globalassets/05-hogskoleprovet/normeringstabeller/normering-vt-2022-12-mars/norm22a1_helaprovet.pdf"
+   }
+  }
+ ]
+}

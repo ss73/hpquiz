@@ -1,0 +1,11 @@
+{
+  "name": "HP·kul – öva inför högskoleprovet",
+  "short_name": "HP·kul",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#4f46e5",
+  "lang": "sv",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
