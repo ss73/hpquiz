@@ -26,10 +26,39 @@ function tone(freqs: number[], dur = 0.09, type: OscillatorType = 'sine', gain =
   }
 }
 
+// iOS Safari has no Vibration API. Since iOS 18, toggling a native switch
+// (<input type="checkbox" switch>) gives a haptic tick, also when clicked from script
+// inside a user gesture, so that's used as the fallback: one tick per pulse.
+function iosTick() {
+  const label = document.createElement('label')
+  label.ariaHidden = 'true'
+  label.style.display = 'none'
+  const input = document.createElement('input')
+  input.type = 'checkbox'
+  input.setAttribute('switch', '')
+  label.appendChild(input)
+  document.body.appendChild(label)
+  label.click()
+  label.remove()
+}
+
 function vibrate(pattern: number | number[]) {
   if (!getProgress().settings.haptics) return
   try {
-    navigator.vibrate?.(pattern)
+    if (typeof navigator.vibrate === 'function') {
+      navigator.vibrate(pattern)
+      return
+    }
+    // pulses are the odd entries of [on, off, on, …]; tick at each pulse start
+    const steps = Array.isArray(pattern) ? pattern : [pattern]
+    let t = 0
+    steps.forEach((ms, i) => {
+      if (i % 2 === 0) {
+        if (t === 0) iosTick()
+        else setTimeout(iosTick, t)
+      }
+      t += ms
+    })
   } catch {
     /* unsupported */
   }
