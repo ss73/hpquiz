@@ -511,7 +511,22 @@ def line_html(g: Group) -> str:
         if out and first and out[-1].c.strip() and first.bbox[0] - out[-1].bbox[2] > first.size * 0.18:
             out.append(Glyph(" ", first.x, first.y, first.bbox, first.size, first.bold, False, False))
         out.extend(s.glyphs)
-    return _style_runs(out, main_base, main_size)
+    return _break_ops(_style_runs(out, main_base, main_size))
+
+
+def _break_ops(h: str) -> str:
+    """Let long unspaced expressions ("ace+acf+ade+…") wrap after a binary operator: one
+    directly preceded by a letter, digit or closing bracket and directly followed by text."""
+    parts = re.split(r"(<[^>]+>)", h)
+    vis = [(pi, ci, c) for pi, p in enumerate(parts) if pi % 2 == 0 for ci, c in enumerate(p)]
+    marks = set()
+    for k in range(1, len(vis) - 1):
+        pi, ci, c = vis[k]
+        if c in "+−=" and (vis[k - 1][2].isalnum() or vis[k - 1][2] in ")]") and not vis[k + 1][2].isspace():
+            marks.add((pi, ci))
+    for pi in range(0, len(parts), 2):
+        parts[pi] = "".join(ch + ("<wbr>" if (pi, ci) in marks else "") for ci, ch in enumerate(parts[pi]))
+    return "".join(parts)
 
 
 # --------------------------------------------------------------------------- region -> blocks
