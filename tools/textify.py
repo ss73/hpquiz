@@ -740,12 +740,16 @@ def _split_option_spans(spans: list[Span], want: str) -> list[Span]:
 
 def _anchor_marks(drs: list[Drawing]) -> None:
     """A tiny mark that touches a larger drawing (an axis arrowhead poking up past the option
-    letter) follows that drawing into its stem/option region."""
+    letter, the hook of a root sign dipping below its line) follows that drawing into its
+    stem/option region."""
     for d in drs:
         w, h = d.rect[2] - d.rect[0], d.rect[3] - d.rect[1]
         if max(w, h) >= 10:
             continue
-        big = [o for o in drs if max(o.rect[2] - o.rect[0], o.rect[3] - o.rect[1]) >= 30 and intersects(d.rect, o.rect, pad=0.5)]
+        area = (w + 1) * (h + 1)
+        big = [o for o in drs if o is not d and intersects(d.rect, o.rect, pad=0.5)
+               and max(o.rect[2] - o.rect[0], o.rect[3] - o.rect[1]) >= 10
+               and (o.rect[2] - o.rect[0] + 1) * (o.rect[3] - o.rect[1] + 1) > area]
         if big:
             b = max(big, key=lambda o: (o.rect[2] - o.rect[0] + 1) * (o.rect[3] - o.rect[1] + 1))
             d.anchor = b.rect
@@ -835,7 +839,10 @@ def question_html(spans: list[Span], drawings: list[Drawing], label_bbox, crop_r
             right = min([p.bbox[0] for p in same_row], default=region[2]) - 1
             bottom = min(below, default=region[3])
             r = (o.bbox[2] - 1, lift(o), right, bottom)
-            ob = region_blocks(rest, drawings, r)
+            # each drawing belongs to one option only (region_blocks allows a little overlap)
+            cy = lambda d: (d.mrect[1] + d.mrect[3]) / 2
+            own = [d for d in drawings if not (r[0] - 2 <= (d.mrect[0] + d.mrect[2]) / 2 <= r[2] + 2) or r[1] <= cy(d) < r[3]]
+            ob = region_blocks(rest, own, r)
             option_html.append(blocks_html(ob))
     if not stem or not all(option_html):
         return None

@@ -1,6 +1,6 @@
 // Offline support: cache-first for immutable content (page images, hashed assets),
 // network-first for everything else so updates arrive when online.
-const CACHE = 'hpquiz-v9'
+const CACHE = 'hpquiz-v10'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './content/index.json', './content/words.json'])))
