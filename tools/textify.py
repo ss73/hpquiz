@@ -84,6 +84,22 @@ def map_char(font: str, c: str) -> tuple[str, str | None]:
     return c, None
 
 
+def _visual_order(glyphs: list[Glyph]) -> list[Glyph]:
+    """MathType sometimes writes a span's characters out of order (",3 28" for "3,28", ":L" for
+    "L:"), with a zero-width space stacked on the comma. Put them in left-to-right order."""
+    if len(glyphs) < 2 or any(g.stretch or abs(g.rot) > 1 for g in glyphs):
+        return glyphs
+    ink = [g for g in glyphs if g.c.strip()]
+    if all(b.x >= a.x - 0.5 for a, b in zip(ink, ink[1:])):
+        return glyphs
+    out: list[Glyph] = []
+    for g in sorted(glyphs, key=lambda g: g.x):
+        if not g.c.strip() and out and g.x < out[-1].bbox[2] - 0.5:
+            continue  # space hidden under the previous character
+        out.append(g)
+    return out
+
+
 def page_spans(page: pymupdf.Page) -> list[Span]:
     spans = []
     for b in page.get_text("rawdict")["blocks"]:
@@ -105,6 +121,7 @@ def page_spans(page: pymupdf.Page) -> list[Span]:
                         Glyph(c, ch["origin"][0], ch["origin"][1], tuple(ch["bbox"]), s["size"], bold, italic,
                               bool(s["flags"] & 1), stretch, rot)
                     )
+                glyphs = _visual_order(glyphs)
                 text = "".join(g.c for g in glyphs)
                 if not text.strip():
                     if glyphs and "\t" in text:
@@ -112,7 +129,31 @@ def page_spans(page: pymupdf.Page) -> list[Span]:
                     else:
                         continue
                 spans.append(Span(glyphs, tuple(s["bbox"]), text, font, s["size"]))
-    return spans
+    return _merge_interleaved(spans)
+
+
+def _merge_interleaved(spans: list[Span]) -> list[Span]:
+    """MathType can put a number's comma in its own span on top of the number ("2 3" + ","):
+    merge overlapping same-style spans on one baseline into one span in visual order."""
+    out: list[Span] = []
+    for s in spans:
+        g0 = s.glyphs[0] if s.glyphs else None
+        host = None
+        if g0 and abs(g0.rot) <= 1 and not any(g.stretch for g in s.glyphs):
+            for o in out:
+                h0 = o.glyphs[0]
+                if (o.font == s.font and abs(o.size - s.size) < 0.1 and abs(h0.y - g0.y) < 0.5 and abs(h0.rot) <= 1
+                        and not any(g.stretch for g in o.glyphs)
+                        and s.bbox[0] < o.bbox[2] - 1 and o.bbox[0] < s.bbox[2] - 1):
+                    host = o
+                    break
+        if host is None:
+            out.append(s)
+            continue
+        gl = _visual_order(host.glyphs + s.glyphs)
+        merged = Span(gl, union([host.bbox, s.bbox]), "".join(g.c for g in gl), host.font, host.size)
+        out[out.index(host)] = merged
+    return out
 
 
 @dataclass
