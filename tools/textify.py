@@ -533,6 +533,11 @@ def cluster_drawings(drs: list[Drawing], pad=4.0) -> list[list[Drawing]]:
     return clusters
 
 
+def _beside(s: Span, bb) -> bool:
+    """span lies left or right of the figure box rather than above/below it"""
+    return s.bbox[0] >= bb[2] - 4 or s.bbox[2] <= bb[0] + 4
+
+
 def region_blocks(spans: list[Span], drawings: list[Drawing], region, protect: list[Span] = (), text_right: float | None = None) -> list[dict]:
     """text_right: right edge of the text column when the region is wider (used for line wrapping)."""
     """Convert spans/drawings inside `region` into ordered blocks."""
@@ -563,6 +568,30 @@ def region_blocks(spans: list[Span], drawings: list[Drawing], region, protect: l
             s for s in sp
             if inside(s.bbox, bb, tol=1) or (inside(s.bbox, grow(bb)) and len(s.text.strip()) <= 6)
         ]
+        # a short span above/below the figure that continues a text line is not a label
+        # ("Vad är riktnings-koefficienten k för linjen?" just above a graph)
+        def in_text_line(s):
+            if inside(s.bbox, bb, tol=1) or _beside(s, bb):
+                return False
+            return any(o is not s and o not in labels and vover(s.bbox, o.bbox) > 0.6
+                       and s.bbox[0] - o.bbox[2] < 8 and o.bbox[0] - s.bbox[2] < 8 for o in sp)
+        labels = [s for s in labels if not in_text_line(s)]
+        # text beside the figure on its rows (e.g. the equations a step diagram's arrows point at),
+        # extended along each baseline so a whole expression comes along
+        gb = grow(bb)
+        for s in sp:
+            cy = (s.bbox[1] + s.bbox[3]) / 2
+            if s not in labels and gb[1] < cy < gb[3] and intersects(s.bbox, gb) and _beside(s, bb):
+                labels.append(s)
+        changed = True
+        while changed:
+            changed = False
+            for s in sp:
+                if s in labels:
+                    continue
+                if s.text.strip() and any(vover(s.bbox, l.bbox) > 0.6 and (s.bbox[0] - l.bbox[2] < 8 and l.bbox[0] - s.bbox[2] < 8) for l in labels):
+                    labels.append(s)
+                    changed = True
         for s in labels:
             sp.remove(s)
         box = union([bb] + [s.bbox for s in labels])
