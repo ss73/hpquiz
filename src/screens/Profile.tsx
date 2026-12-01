@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { Bank } from '../data/content'
-import { SECTIONS, secondsPerQuestion } from '../data/content'
+import { SECTIONS, availableSections, secondsPerQuestion } from '../data/content'
 import { Bar, TopBar } from '../components/Chrome'
 import { ACHIEVEMENTS, levelOf } from '../state/game'
 import { dayKey, initialProgress, liveStreak, replaceProgress, setProgress, useProgress, type Progress } from '../state/store'
@@ -49,7 +49,7 @@ export function Profile({ bank }: { bank: Bank }) {
 
       <h2 className="h2">Delprov</h2>
       <div className="card list">
-        {SECTIONS.map((s) => {
+        {SECTIONS.filter((s) => availableSections.includes(s.id)).map((s) => {
           const st = p.sections[s.id]
           const acc = st?.answered ? st.correct / st.answered : 0
           const avg = st?.timed ? st.timeMs / st.timed / 1000 : 0

@@ -1,5 +1,5 @@
 import type { Bank } from '../data/content'
-import { SECTIONS } from '../data/content'
+import { SECTIONS, availableSections } from '../data/content'
 import { Bar, Ring, TopBar } from '../components/Chrome'
 import { dueReviews, levelOf } from '../state/game'
 import { dayKey, liveStreak, useProgress } from '../state/store'
@@ -111,7 +111,7 @@ export function Home({ bank }: { bank: Bank }) {
 
       <h2 className="h2">Delprov</h2>
       <div className="list card">
-        {SECTIONS.map((s) => {
+        {SECTIONS.filter((s) => availableSections.includes(s.id)).map((s) => {
           const st = p.sections[s.id]
           const acc = st && st.answered ? st.correct / st.answered : 0
           const total = bank.questions.filter((q) => q.section === s.id).length
@@ -145,6 +145,7 @@ export function Home({ bank }: { bank: Bank }) {
       </div>
       <p className="footnote">
         Frågorna kommer från tidigare högskoleprov publicerade av UHR på studera.nu. ELF (engelska) publiceras inte och ingår därför inte.
+        {!availableSections.includes('LÄS') && ' Läsförståelse (LÄS) ingår inte i den här versionen eftersom lästexterna är upphovsrättsskyddade.'}
       </p>
     </div>
   )

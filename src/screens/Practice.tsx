@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Bank, Section } from '../data/content'
-import { SECTIONS } from '../data/content'
+import { SECTIONS, availableSections } from '../data/content'
 import { TopBar } from '../components/Chrome'
 import { useProgress } from '../state/store'
 import { navigate } from '../lib/router'
@@ -34,18 +34,18 @@ export function Practice({ bank }: { bank: Bank }) {
       <TopBar title="Öva" onBack={false} />
       <h2 className="h2">Välj delprov</h2>
       <div className="presets">
-        <button className="pill" onClick={() => setSections(['ORD', 'LÄS', 'MEK'])}>
+        <button className="pill" onClick={() => setSections((['ORD', 'LÄS', 'MEK'] as Section[]).filter((s) => availableSections.includes(s)))}>
           Hela verbala
         </button>
         <button className="pill" onClick={() => setSections(['XYZ', 'KVA', 'NOG', 'DTK'])}>
           Hela kvantitativa
         </button>
-        <button className="pill" onClick={() => setSections(SECTIONS.map((s) => s.id))}>
+        <button className="pill" onClick={() => setSections([...availableSections])}>
           Allt
         </button>
       </div>
       <div className="seclist">
-        {SECTIONS.map((s) => {
+        {SECTIONS.filter((s) => availableSections.includes(s.id)).map((s) => {
           const on = sections.includes(s.id)
           const st = p.sections[s.id]
           return (

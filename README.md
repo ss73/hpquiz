@@ -57,7 +57,13 @@ three normering tables. The builder (`build_content.py` + `textify.py`):
 5. parses the answer key and normering tables, and extracts ORD items for Ordkamp.
 
 Output: `public/content/index.json` (structure, answers, normering), `public/content/<test>/text.json`
-(question HTML + passages) and DTK page images. The build fails loudly if a question can't be located;
+(question HTML) and DTK page images.
+
+**LÄS is local only.** The reading passages are third-party copyrighted texts, so the LÄS passages and
+questions are written to `public/content/<test>/las.json`, which is git-ignored. A local build (`npm run dev`,
+or `npm run build` from a working copy that has run the pipeline) includes LÄS; the public site, built by CI
+from git, does not. The app hides LÄS everywhere when `las.json` is missing, and verbal test passes then
+consist of ORD + MEK only (20 questions, 11 minutes, verbal score scaled from 40 to 80). The build fails loudly if a question can't be located;
 questions it can't split into stem/options fall back to one SVG of the whole region (currently none). A missing glyph in one booklet is patched via `MISSING_LETTERS` in `build_content.py`.
 
 Currently covers the 11 tests from March 2022 to October 2026 (1 540 questions, all as text; 90 DTK diagram page images).
@@ -68,5 +74,5 @@ manifest one at a time and check the build output.
 
 - ELF (English reading) isn't published by UHR, so verbal passes have 30 questions/33 minutes and verbal
   scores are scaled from 60 to 80 raw points – an estimate.
-- The test material is © its rights holders and published by UHR for practice. Keep deployments of this
-  app private/personal rather than publishing the content publicly.
+- The test material is © its rights holders and published by UHR for practice. The reading texts (LÄS)
+  are not published by this repo or its site; see *LÄS is local only* above.

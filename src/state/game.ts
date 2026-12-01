@@ -1,6 +1,6 @@
 // Gamification rules: XP, levels, combos, streaks, spaced repetition, achievements.
 import type { Question, Section } from '../data/content'
-import { secondsPerQuestion } from '../data/content'
+import { availableSections, secondsPerQuestion } from '../data/content'
 import { dayKey, daysBetween, getProgress, setProgress, type ExamRecord, type Progress } from './store'
 
 // ---------------------------------------------------------------- notifications
@@ -251,7 +251,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     emoji: '🧭',
     name: 'Allsidig',
     desc: '20 rätt i varje delprov',
-    check: (p) => (['ORD', 'LÄS', 'MEK', 'XYZ', 'KVA', 'NOG', 'DTK'] as Section[]).every((s) => secCorrect(p, s) >= 20),
+    check: (p) => availableSections.every((s) => s === 'ELF' || secCorrect(p, s) >= 20),
   },
   { id: 'dtk50', emoji: '🔍', name: 'Diagramdetektiv', desc: '50 rätt på DTK', check: (p) => secCorrect(p, 'DTK') >= 50 },
   { id: 'nog50', emoji: '🧠', name: 'Logiker', desc: '50 rätt på NOG', check: (p) => secCorrect(p, 'NOG') >= 50 },

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Bank, Letter, Question, Section, Test } from '../data/content'
-import { normPart, normTotal, passMinutes, sectionInfo, SECTIONS } from '../data/content'
+import { availableSections, normPart, normTotal, passMinutes, sectionInfo, SECTIONS } from '../data/content'
 import { AnswerButtons, QuestionBlock } from '../components/QuestionView'
 import { Bar, TopBar } from '../components/Chrome'
 import { Confetti } from '../components/Confetti'
@@ -50,7 +50,7 @@ export function ExamSetup({ bank }: { bank: Bank }) {
     navigate('/exam/run')
   }
 
-  const totalMin = test.passes.reduce((a, ps) => a + passMinutes(ps.kind), 0)
+  const totalMin = test.passes.reduce((a, ps) => a + passMinutes(ps), 0)
   return (
     <div className="screen">
       <TopBar title="Provsimulering" onBack={false} />
@@ -70,8 +70,10 @@ export function ExamSetup({ bank }: { bank: Bank }) {
           Resultatet räknas om till normerad poäng (0,0–2,0) med det provets egen normeringstabell.
         </p>
         <p className="muted small">
-          ELF (engelska) publiceras inte, så verbala pass har 30 frågor och 33 minuter. Den verbala poängen skalas upp och blir därför
-          en uppskattning.
+          {availableSections.includes('LÄS')
+            ? 'ELF (engelska) publiceras inte, så verbala pass har 30 frågor och 33 minuter.'
+            : 'ELF (engelska) publiceras inte och LÄS ingår inte i den här versionen, så verbala pass har bara ORD och MEK (20 frågor, 11 minuter).'}{' '}
+          Den verbala poängen skalas upp och blir därför en uppskattning.
         </p>
       </div>
       <h2 className="h2">Välj prov</h2>
@@ -110,7 +112,7 @@ export function ExamSetup({ bank }: { bank: Bank }) {
                   Provpass {ps.n} · {ps.kind === 'verbal' ? 'Verbal' : 'Kvantitativ'}
                 </b>
                 <small className="muted">
-                  {ps.questions.length} frågor · {passMinutes(ps.kind)} min
+                  {ps.questions.length} frågor · {passMinutes(ps)} min
                   {last ? ` · senast ${ps.kind === 'verbal' ? last.verbalRaw : last.kvantRaw}/${ps.questions.length}` : ''}
                 </small>
               </span>
@@ -154,7 +156,7 @@ export function ExamRun({ bank }: { bank: Bank }) {
   const passNo = ex ? ex.passes[ex.passIndex] : 0
   const pass = test?.passes.find((x) => x.n === passNo)
   const qs = useMemo(() => (ex ? questionsOf(bank, ex.testId, passNo) : []), [bank, ex, passNo])
-  const limitMs = pass ? passMinutes(pass.kind) * 60000 : 0
+  const limitMs = pass ? passMinutes(pass) * 60000 : 0
   const running = !!ex && !ex.paused && !between
 
   // tick: accumulate elapsed time into the persisted state (pauses automatically when you leave)
@@ -232,7 +234,7 @@ export function ExamRun({ bank }: { bank: Bank }) {
           <h2>Pass inlämnat!</h2>
           <p>
             Ta en paus, sträck på dig och drick lite vatten. Nästa: <b>provpass {nextPass.n}</b> ({nextPass.kind === 'verbal' ? 'verbal' : 'kvantitativ'}{' '}
-            del, {passMinutes(nextPass.kind)} min).
+            del, {passMinutes(nextPass)} min).
           </p>
           <p className="muted">
             Pass {ex.passIndex + 1} av {ex.passes.length}

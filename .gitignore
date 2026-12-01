@@ -3,3 +3,6 @@ dist
 tools/.cache
 tools/.venv
 __pycache__
+
+# LÄS reading texts are third-party copyrighted: kept local only
+public/content/*/las.json

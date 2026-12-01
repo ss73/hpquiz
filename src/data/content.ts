@@ -81,8 +81,13 @@ export const secondsPerQuestion = (s: Section) => {
   return Math.round((i.minutes * 60) / i.count)
 }
 
-/** Published verbal passes lack ELF, so they are 33 minutes instead of 55. */
-export const passMinutes = (kind: Kind) => (kind === 'verbal' ? 33 : 55)
+/** Pass time = recommended time of the sections it contains (ELF is never published, and
+ * LÄS is missing from builds without the reading texts): 33 min verbal, 55 min kvant. */
+export const passMinutes = (pass: Pass) =>
+  SECTIONS.filter((s) => pass.questions.some((q) => q.section === s.id)).reduce((a, s) => a + s.minutes, 0)
+
+/** Sections present in the loaded content (LÄS only when the local las.json exists). */
+export let availableSections: Section[] = SECTIONS.map((s) => s.id)
 
 export const contentUrl = (src: string) => `${import.meta.env.BASE_URL}content/${src}`
 
@@ -103,13 +108,24 @@ export function loadBank(): Promise<Bank> {
       fetch(contentUrl('words.json')).then((r) => r.json()),
     ])
       .then(async ([index, words]: [{ tests: Test[] }, WordItem[]]) => {
+        type TextFile = { questions: Record<string, QuestionText>; passages: Record<string, string> }
         const texts = await Promise.all(
-          index.tests.map((t) =>
-            fetch(contentUrl(`${t.id}/text.json`)).then(
-              (r) => r.json() as Promise<{ questions: Record<string, QuestionText>; passages: Record<string, string> }>,
-            ),
-          ),
+          index.tests.map(async (t) => {
+            const main = (await fetch(contentUrl(`${t.id}/text.json`)).then((r) => r.json())) as TextFile
+            // LÄS texts are only in local builds (git-ignored las.json)
+            const las = await fetch(contentUrl(`${t.id}/las.json`))
+              .then((r) => (r.ok && (r.headers.get('content-type') ?? '').includes('json') ? (r.json() as Promise<TextFile>) : null))
+              .catch(() => null)
+            return {
+              questions: { ...main.questions, ...(las?.questions ?? {}) },
+              passages: { ...main.passages, ...(las?.passages ?? {}) },
+            } as TextFile
+          }),
         )
+        // without the reading texts, LÄS questions can't be shown: drop them everywhere
+        for (const [ti, t] of index.tests.entries())
+          for (const p of t.passes) p.questions = p.questions.filter((q) => q.section !== 'LÄS' || texts[ti].questions[`${p.n}/${q.q}`])
+        availableSections = SECTIONS.map((s) => s.id).filter((id) => index.tests.some((t) => t.passes.some((p) => p.questions.some((q) => q.section === id))))
         return { index, words, texts }
       })
       .then(({ index, words, texts }) => {

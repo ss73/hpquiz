@@ -494,7 +494,16 @@ def main(only: list[str]) -> int:
             shutil.rmtree(out_dir)
         passes = [build_pass(t["id"], p, facit[p["n"]], words, text, stats) for p in t["passes"]]
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "text.json").write_text(json.dumps(text, ensure_ascii=False))
+        # LÄS (third-party reading texts + their questions) goes to las.json, which is
+        # git-ignored: local builds have it, the public site (built from git) does not
+        las_keys = {f"{p['n']}/{q['q']}" for p in passes for q in p["questions"] if q["section"] == "LÄS"}
+        las = dict(
+            questions={k: v for k, v in text["questions"].items() if k in las_keys},
+            passages=text["passages"],
+        )
+        public = dict(questions={k: v for k, v in text["questions"].items() if k not in las_keys}, passages={})
+        (out_dir / "text.json").write_text(json.dumps(public, ensure_ascii=False))
+        (out_dir / "las.json").write_text(json.dumps(las, ensure_ascii=False))
         norm = dict(
             verbal=parse_norm_part(d / "norm_verbal.pdf"),
             kvant=parse_norm_part(d / "norm_kvant.pdf"),
