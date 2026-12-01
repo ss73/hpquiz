@@ -22,6 +22,6 @@ if (splash && document.documentElement.classList.contains('splash')) {
       splash.classList.add('out')
       setTimeout(() => document.documentElement.classList.remove('splash'), 400)
     },
-    Math.max(0, 1000 - performance.now()),
+    Math.max(0, 2000 - performance.now()),
   )
 }

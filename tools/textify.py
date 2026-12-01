@@ -119,6 +119,18 @@ def page_spans(page: pymupdf.Page) -> list[Span]:
 class Drawing:
     rect: tuple[float, float, float, float]
     d: dict
+    orig: tuple | None = None  # for pieces split from one PDF path: that path's bbox (used for grouping)
+
+    anchor: tuple | None = None  # tiny mark (arrowhead, tick): bbox of the figure part it is attached to
+
+    @property
+    def crect(self):
+        return self.orig or self.rect
+
+    @property
+    def mrect(self):
+        """bbox deciding which region (stem/option) the drawing belongs to"""
+        return self.anchor or self.rect
 
 
 def page_drawings(page: pymupdf.Page) -> list[Drawing]:
@@ -130,7 +142,57 @@ def page_drawings(page: pymupdf.Page) -> list[Drawing]:
             continue  # page frames / crop marks
         if r.width < 2 and r.height > 180:
             continue  # column divider
-        out.append(Drawing((r.x0, r.y0, r.x1, r.y1), d))
+        out += _split_stroke(d, r)
+    return out
+
+
+def _item_box(it):
+    if it[0] in ("l", "c"):
+        pts = it[1:]
+    elif it[0] == "re":
+        pts = [it[1].tl, it[1].br]
+    elif it[0] == "qu":
+        pts = [it[1].ul, it[1].ur, it[1].ll, it[1].lr]
+    else:
+        return None
+    return (min(p.x for p in pts), min(p.y for p in pts), max(p.x for p in pts), max(p.y for p in pts))
+
+
+def _split_stroke(d: dict, r) -> list[Drawing]:
+    """A path can hold far-apart pieces (e.g. the plotted line of every option in one path);
+    split it into spatially separate drawings so each piece lands in the right option."""
+    whole = [Drawing((r.x0, r.y0, r.x1, r.y1), d)]
+    if len(d["items"]) < 2:
+        return whole
+    groups: list[list] = []  # [box, items]
+    for it in d["items"]:
+        b = _item_box(it)
+        if b is None:
+            return whole
+        hit = [g for g in groups if intersects(g[0], b, pad=6)]
+        merged = [union([b] + [g[0] for g in hit]), [x for g in hit for x in g[1]] + [it]]
+        groups = [g for g in groups if not any(g is h for h in hit)] + [merged]
+    # merging can make earlier groups overlap; settle
+    changed = True
+    while changed and len(groups) > 1:
+        changed = False
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                if intersects(groups[i][0], groups[j][0], pad=6):
+                    groups[i] = [union([groups[i][0], groups[j][0]]), groups[i][1] + groups[j][1]]
+                    del groups[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    if len(groups) == 1:
+        return whole
+    hw = (d.get("width") or 1) / 2
+    out = []
+    for b, items in groups:
+        # closePath closes the final subpath only
+        dd = dict(d, items=items, closePath=bool(d.get("closePath")) and any(x is d["items"][-1] for x in items))
+        out.append(Drawing((b[0] - hw, b[1] - hw, b[2] + hw, b[3] + hw), dd, (r.x0, r.y0, r.x1, r.y1)))
     return out
 
 
@@ -419,7 +481,7 @@ FORCED_BREAK = re.compile(r"^(<[bi]>)*(Kvantitet I|Kvantitet II|\(1\)|\(2\)|Till
 def cluster_drawings(drs: list[Drawing], pad=4.0) -> list[list[Drawing]]:
     clusters: list[list[Drawing]] = []
     for d in drs:
-        hit = [c for c in clusters if any(intersects(d.rect, o.rect, pad) for o in c)]
+        hit = [c for c in clusters if any(intersects(d.crect, o.crect, pad) for o in c)]
         if not hit:
             clusters.append([d])
         else:
@@ -434,7 +496,7 @@ def region_blocks(spans: list[Span], drawings: list[Drawing], region, protect: l
     """text_right: right edge of the text column when the region is wider (used for line wrapping)."""
     """Convert spans/drawings inside `region` into ordered blocks."""
     sp = [s for s in spans if inside(s.bbox, region) and s not in protect]
-    dr = [d for d in drawings if intersects(d.rect, region) and inside(d.rect, region, tol=2)]
+    dr = [d for d in drawings if intersects(d.mrect, region) and inside(d.mrect, region, tol=2)]
     blocks = []
     # figures: big drawing clusters + the labels around them (labels may be text or outlined glyphs)
     clusters = cluster_drawings(dr)
@@ -606,6 +668,19 @@ def _split_option_spans(spans: list[Span], want: str) -> list[Span]:
     return out
 
 
+def _anchor_marks(drs: list[Drawing]) -> None:
+    """A tiny mark that touches a larger drawing (an axis arrowhead poking up past the option
+    letter) follows that drawing into its stem/option region."""
+    for d in drs:
+        w, h = d.rect[2] - d.rect[0], d.rect[3] - d.rect[1]
+        if max(w, h) >= 10:
+            continue
+        big = [o for o in drs if max(o.rect[2] - o.rect[0], o.rect[3] - o.rect[1]) >= 30 and intersects(d.rect, o.rect, pad=0.5)]
+        if big:
+            b = max(big, key=lambda o: (o.rect[2] - o.rect[0] + 1) * (o.rect[3] - o.rect[1] + 1))
+            d.anchor = b.rect
+
+
 def question_html(spans: list[Span], drawings: list[Drawing], label_bbox, crop_rect, n_options: int):
     """Split a question region into stem + options. Returns (stem_html, [option_html]) or None."""
     region = crop_rect
@@ -630,6 +705,7 @@ def question_html(spans: list[Span], drawings: list[Drawing], label_bbox, crop_r
     if not found:
         return None
     opts = [found[L] for L in want]
+    _anchor_marks([d for d in drawings if intersects(d.rect, region)])
     # stem: everything above the first option row (excluding the question number)
     # an option's band starts half a line above its letter: superscripts and numerators
     # of an option sit slightly higher than the letter itself
