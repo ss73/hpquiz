@@ -290,7 +290,8 @@ export function ExamRun({ bank }: { bank: Bank }) {
           </button>
         }
       />
-      <Bar value={ex.passElapsedMs / limitMs} className="progress" />
+      <Bar value={answered / qs.length} className="progress exam-progress" />
+      <Bar value={left / limitMs} className={'timer thin exam-timer' + (left < 5 * 60000 ? ' low' : '')} />
       <div className="qmeta">
         <span className="tag">
           {info.emoji} {info.id}

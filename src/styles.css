@@ -1803,3 +1803,11 @@ button.opt:disabled {
     transition: none !important;
   }
 }
+
+/* exam: answered progress on top, remaining time as a thin bar under it */
+.bar.exam-progress {
+  margin-bottom: 4px;
+}
+.bar.exam-timer {
+  height: 3px;
+}
