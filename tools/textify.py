@@ -547,8 +547,11 @@ def region_blocks(spans: list[Span], drawings: list[Drawing], region, protect: l
     # figures: big drawing clusters + the labels around them (labels may be text or outlined glyphs)
     clusters = cluster_drawings(dr)
     big = lambda bb: (bb[3] - bb[1]) >= 26 and (bb[2] - bb[0]) >= 18
-    figs = [c for c in clusters if big(union(d.rect for d in c))]
-    small = [c for c in clusters if not big(union(d.rect for d in c))]
+    # a flat but wide figure made of many parts (a road with dots and outlined labels)
+    flat = lambda c, bb: len(c) >= 6 and (bb[2] - bb[0]) >= 100 and (bb[3] - bb[1]) >= 12
+    isfig = lambda c: big(union(d.rect for d in c)) or flat(c, union(d.rect for d in c))
+    figs = [c for c in clusters if isfig(c)]
+    small = [c for c in clusters if not isfig(c)]
     grow = lambda bb: (bb[0] - 16, bb[1] - 12, bb[2] + 16, bb[3] + 12)
     changed = True
     while changed and figs:
